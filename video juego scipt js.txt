@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>El Reino Perdido</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="game">
+    <h1>El Reino Perdido</h1>
+
+    <div id="contenido">
+        <p>Bienvenido aventurero.</p>
+
+        <input type="text" id="nombre" placeholder="Ingresa tu nombre">
+
+        <button onclick="iniciarJuego()">
+            Comenzar aventura
+        </button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>body{
+    background:#1f1f1f;
+    color:white;
+    font-family:Arial;
+    text-align:center;
+    margin:0;
+}
+
+#game{
+    padding:20px;
+}
+
+img{
+    width:500px;
+    max-width:90%;
+    border-radius:10px;
+}
+
+button{
+    padding:10px 20px;
+    margin:10px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+input{
+    padding:10px;
+    font-size:16px;
+}let jugador = "";
+let vidas = 3;
+
+function iniciarJuego(){
+
+    jugador = document.getElementById("nombre").value;
+
+    if(jugador === ""){
+        alert("Escribe tu nombre");
+        return;
+    }
+
+    nivel1();
+}
+
+function perderVida(){
+    vidas--;
+
+    if(vidas <= 0){
+        derrota();
+    }
+}
+
+function nivel1(){
+
+    document.getElementById("contenido").innerHTML = `
+        <h2>Hola ${jugador}</h2>
+        <p>Vidas: ${vidas}</p>
+
+        <img src="imagenes/bosque.jpg">
+
+        <p>Has llegado al Bosque Encantado.</p>
+
+        <button onclick="perderVida(); nivel2();">
+            Camino Izquierdo
+        </button>
+
+        <button onclick="nivel2();">
+            Camino Derecho
+        </button>
+    `;
+}
+
+function nivel2(){
+
+    document.getElementById("contenido").innerHTML = `
+        <p>Vidas: ${vidas}</p>
+
+        <img src="imagenes/cueva.jpg">
+
+        <p>Encuentras una cueva oscura.</p>
+
+        <button onclick="perderVida(); nivel3();">
+            Correr
+        </button>
+
+        <button onclick="nivel3();">
+            Entrar con cuidado
+        </button>
+    `;
+}
+
+function nivel3(){
+
+    document.getElementById("contenido").innerHTML = `
+        <p>Vidas: ${vidas}</p>
+
+        <img src="imagenes/castillo.jpg">
+
+        <p>El dragón protege la reliquia.</p>
+
+        <button onclick="derrota()">
+            Atacar de frente
+        </button>
+
+        <button onclick="victoria()">
+            Buscar punto débil
+        </button>
+    `;
+}
+
+function victoria(){
+
+    document.getElementById("contenido").innerHTML = `
+        <img src="imagenes/victoria.jpg">
+
+        <h2>¡Ganaste!</h2>
+
+        <p>${jugador} recuperó la reliquia y salvó el reino.</p>
+    `;
+}
+
+function derrota(){
+
+    document.getElementById("contenido").innerHTML = `
+        <img src="imagenes/derrota.jpg">
+
+        <h2>Derrota</h2>
+
+        <p>El reino ha caído.</p>
+    `;
+}
